@@ -1,0 +1,72 @@
+/* KESTREL REACH — the look: a dark chart-room console, amber for the
+   mission and cyan for the instruments, monospace throughout so the
+   numbers read like a ship's own displays. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #04060d; }
+body {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #dfe8ff;
+  min-height: 100vh;
+}
+#app { width: 1280px; margin: 0 auto; padding: 10px 0 16px; }
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  background: #0a1024; border: 1px solid #22304f; border-bottom: none;
+  padding: 8px 14px;
+}
+.brand { color: #ffd27f; font-weight: bold; font-size: 17px; letter-spacing: 2px; white-space: nowrap; }
+.gauge { display: flex; align-items: center; gap: 8px; }
+.label { color: #8fa8c8; font-size: 11px; letter-spacing: 1px; }
+.value { color: #dfe8ff; font-size: 13px; white-space: nowrap; }
+.bar { width: 110px; height: 10px; background: #131c33; border: 1px solid #2a3a5c; }
+.fill { height: 100%; transition: width 0.2s linear; }
+.fill.fuel { background: #7fd4ff; width: 100%; }
+.fill.hull { background: #7fe8a8; width: 100%; }
+.fill.low { background: #ff8a7a; }
+.stat { display: flex; align-items: center; gap: 7px; }
+#clock.low { color: #ff8a7a; font-weight: bold; }
+#middle { display: flex; border: 1px solid #22304f; }
+#game { display: block; width: 896px; height: 560px; background: #05070f; }
+#side { width: 384px; background: #0a1024; border-left: 1px solid #22304f; display: flex; flex-direction: column; }
+#chart-panel { border-bottom: 1px solid #22304f; padding: 10px 12px 8px; }
+#chart-panel h2, #log-panel h2 {
+  margin: 0 0 8px; font-size: 12px; letter-spacing: 2px; color: #ffd27f; font-weight: bold;
+}
+.chart-row { display: flex; gap: 8px; padding: 3px 0; font-size: 13px; }
+.chart-row .mark { color: #7fd4ff; width: 16px; }
+.chart-row.done .mark { color: #7fe8a8; }
+.chart-row.done .name { color: #7fe8a8; }
+.chart-row.station .name { color: #ffd27f; }
+.chart-row .name { flex: 1; }
+.chart-row .dist { color: #8fa8c8; }
+#log-panel { flex: 1; padding: 10px 12px; overflow: hidden; }
+#log { display: flex; flex-direction: column; gap: 10px; }
+.log-empty { color: #8fa8c8; font-size: 13px; line-height: 1.5; }
+.log-entry { border-left: 3px solid #7fd4ff; padding-left: 8px; }
+.log-entry.rare { border-left-color: #c9a8e8; }
+.log-entry.relic { border-left-color: #ffd27f; }
+.log-head { display: flex; gap: 8px; align-items: baseline; }
+.log-time { color: #8fa8c8; font-size: 11px; }
+.log-title { font-weight: bold; font-size: 13px; flex: 1; }
+.log-value { color: #7fe8a8; font-size: 12px; white-space: nowrap; }
+.log-text { color: #b8c8e8; font-size: 12px; line-height: 1.45; margin-top: 2px; }
+#controls {
+  display: flex; align-items: center; gap: 10px;
+  background: #0a1024; border: 1px solid #22304f; border-top: none; padding: 10px 14px;
+}
+#controls button, .shop-btn {
+  font-family: inherit; font-size: 13px; font-weight: bold; letter-spacing: 1px;
+  background: #131c33; color: #dfe8ff; border: 1px solid #3a4a6c;
+  padding: 8px 14px; cursor: pointer;
+}
+#controls button:hover:not(:disabled), .shop-btn:hover:not(:disabled) { background: #1c2a4a; border-color: #7fd4ff; }
+#controls button:disabled, .shop-btn:disabled { opacity: 0.45; cursor: default; }
+#controls .hint { color: #8fa8c8; font-size: 12px; margin-left: 6px; }
+#dock {
+  margin-top: 10px; background: #0d1526; border: 1px solid #c98a2b; padding: 12px 16px;
+}
+#dock h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: 2px; color: #ffd27f; }
+#dock-body { display: flex; flex-direction: column; gap: 8px; }
+.shop-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.shop-upgrades { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.hidden { display: none !important; }

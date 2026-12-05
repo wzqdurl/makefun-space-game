@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KESTREL REACH — a space exploration survey game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">KESTREL REACH</div>
+    <div class="gauge"><span class="label">FUEL</span><div class="bar"><div id="fuel-bar" class="fill fuel"></div></div><span id="fuel-text" class="value">100 / 100</span></div>
+    <div class="gauge"><span class="label">HULL</span><div class="bar"><div id="hull-bar" class="fill hull"></div></div><span id="hull-text" class="value">100 / 100</span></div>
+    <div class="stat"><span class="label">CREDITS</span><span id="credits" class="value">60 cr</span></div>
+    <div class="stat"><span class="label">CARGO</span><span id="cargo" class="value">0 / 60</span></div>
+    <div class="stat"><span class="label">SURVEY</span><span id="survey" class="value">0 / 6</span></div>
+    <div class="stat"><span class="label">SCORE</span><span id="score" class="value">0</span></div>
+    <div class="stat"><span class="label">CLOCK</span><span id="clock" class="value">08:00</span></div>
+  </header>
+  <div id="middle">
+    <canvas id="game" width="896" height="560"></canvas>
+    <aside id="side">
+      <section id="chart-panel">
+        <h2>STAR CHART</h2>
+        <div id="chart"></div>
+      </section>
+      <section id="log-panel">
+        <h2>DISCOVERY LOG</h2>
+        <div id="log"><div class="log-empty">Nothing charted yet. Fly close to a world and hold SPACE to scan it.</div></div>
+      </section>
+    </aside>
+  </div>
+  <footer id="controls">
+    <button id="scan-btn" type="button">SCAN / MINE [SPACE]</button>
+    <button id="dock-btn" type="button">DOCK [E]</button>
+    <button id="mute-btn" type="button">SOUND ON</button>
+    <span class="hint">WASD / arrows thrust &nbsp;·&nbsp; click a world to set a nav target &nbsp;·&nbsp; P pauses &nbsp;·&nbsp; survey all 6 primary sites before the clock runs out</span>
+  </footer>
+  <section id="dock" class="hidden">
+    <h2 id="dock-title">MERIDIAN STATION — DOCKED</h2>
+    <div id="dock-body"></div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
